@@ -1,0 +1,25 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: jq is the only thing this needs
+        run: command -v jq >/dev/null || sudo apt-get install -y jq
+
+      - name: run the offline checks on a machine that is not the author's
+        run: |
+          set -o pipefail
+          ./check.sh | tee check-output.txt
+          n=$(awk '/^checks run:/ {print $3}' check-output.txt)
+          if [ -z "$n" ] || [ "$n" -le 0 ]; then
+            echo "check.sh reported no checks. A green run of zero checks is a failure."
+            exit 1
+          fi
+          echo "$n checks ran with no key, no network and no secrets."

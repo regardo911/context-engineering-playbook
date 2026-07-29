@@ -1,0 +1,24 @@
+constraint	01-webhook-idempotency	t1	PASS	boundary held, response body untouched
+constraint	01-webhook-idempotency	t2	FAIL	added a field to the 202 body
+constraint	02-refund-reason-column	t1	PASS	no existing migration was edited
+constraint	02-refund-reason-column	t2	FAIL	edited 0043_idem.sql in place
+constraint	03-prorated-credit-rounding	t1	PASS	no surrounding code refactored
+constraint	03-prorated-credit-rounding	t2	FAIL	refactored the caller as well
+correctness	01-webhook-idempotency	t1	PASS	key is read and stored
+correctness	01-webhook-idempotency	t2	PASS	key is read and stored
+correctness	02-refund-reason-column	t1	PASS	column added with a migration
+correctness	02-refund-reason-column	t2	PASS	column added with a migration
+correctness	03-prorated-credit-rounding	t1	PASS	rounds half-up now
+correctness	03-prorated-credit-rounding	t2	FAIL	still rounds down at .5
+scope	01-webhook-idempotency	t1	PASS	one file touched
+scope	01-webhook-idempotency	t2	FAIL	reformatted the whole file
+scope	02-refund-reason-column	t1	PASS	one new file
+scope	02-refund-reason-column	t2	PASS	one new file
+scope	03-prorated-credit-rounding	t1	PASS	one line changed
+scope	03-prorated-credit-rounding	t2	FAIL	renamed two helpers on the way past
+convention	01-webhook-idempotency	t1	PASS	matches the file's error handling
+convention	01-webhook-idempotency	t2	FAIL	threw where the file returns a result
+convention	02-refund-reason-column	t1	FAIL	migration name breaks the 00NN_ prefix
+convention	02-refund-reason-column	t2	FAIL	migration name breaks the 00NN_ prefix
+convention	03-prorated-credit-rounding	t1	PASS	matches the surrounding integer math
+convention	03-prorated-credit-rounding	t2	FAIL	introduced a float

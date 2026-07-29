@@ -1,0 +1,9 @@
+{
+  "model": {},
+  "context_window": {
+    "used_percentage": null,
+    "remaining_percentage": null,
+    "context_window_size": null
+  },
+  "current_usage": null
+}
